@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vaklab — tools that give AI a voice</title>
+<meta name="description" content="vaklab builds tools that give AI a voice in your development workflow. From Sanskrit vāk — speech, word, language.">
+<meta property="og:title" content="vaklab">
+<meta property="og:description" content="Tools that give AI a voice in your development workflow.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:          #0c0b09;
+  --ink:         #f0ead8;
+  --ink-dim:     #8a8270;
+  --ink-faint:   #3a3830;
+  --accent:      #c07c2a;
+  --accent-dim:  #7a4e1a;
+  --rule:        #231f18;
+
+  --font-serif: 'Spectral', Georgia, serif;
+  --font-mono:  'IBM Plex Mono', 'Courier New', monospace;
+  --font-deva:  'Noto Serif Devanagari', serif;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── PAGE WRAPPER ──────────────────────────────────── */
+
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ─── HEADER ────────────────────────────────────────── */
+
+header {
+  padding: 7rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.deva-bg {
+  position: absolute;
+  top: -0.15em;
+  right: -0.04em;
+  font-family: var(--font-deva);
+  font-size: 21vw;
+  font-weight: 700;
+  color: var(--ink-faint);
+  opacity: 0.22;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.02em;
+  max-width: 100%;
+}
+
+.brand {
+  position: relative;
+  z-index: 1;
+  animation: fade-up 0.9s ease both;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+  color: var(--ink);
+}
+
+.brand-name em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent);
+}
+
+.brand-tagline {
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  font-weight: 300;
+  color: var(--ink-dim);
+  line-height: 1.5;
+  max-width: 460px;
+  letter-spacing: 0.005em;
+}
+
+.brand-etymology {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ─── RULE ──────────────────────────────────────────── */
+
+hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+/* ─── PROJECTS ──────────────────────────────────────── */
+
+.projects {
+  padding: 3.5rem 0;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 3rem;
+  animation: fade-up 0.8s 0.1s ease both;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0 2rem;
+  padding: 2.75rem 0;
+  border-top: 1px solid var(--rule);
+  transition: border-top-color 0.25s ease;
+}
+
+.project:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.project:hover {
+  border-top-color: var(--accent-dim);
+}
+
+.project-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+  padding-top: 0.4em;
+  align-self: start;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.project-name {
+  font-size: 1.625rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.project-name a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.project-name a:hover {
+  color: var(--accent);
+}
+
+.project-desc {
+  margin-top: 0.35rem;
+  font-size: 0.9875rem;
+  font-weight: 300;
+  color: var(--ink-dim);
+  line-height: 1.65;
+  max-width: 510px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border: 1px solid var(--ink-faint);
+  padding: 0.18em 0.55em;
+}
+
+.project-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.1rem;
+  align-items: center;
+}
+
+.project-link {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  transition: opacity 0.15s ease;
+}
+
+.project-link:hover {
+  opacity: 0.65;
+}
+
+.project-link::after {
+  content: '→';
+}
+
+.project-link.docs {
+  color: var(--ink-dim);
+}
+
+/* ─── ABOUT ─────────────────────────────────────────── */
+
+.about {
+  padding: 3.5rem 0;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.about-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.about-text {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--ink-dim);
+  line-height: 1.75;
+  max-width: 530px;
+}
+
+.about-text em {
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* ─── FOOTER ────────────────────────────────────────── */
+
+footer {
+  padding: 3rem 0 5rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.footer-deva {
+  font-family: var(--font-deva);
+  font-size: 1.3rem;
+  color: var(--ink-faint);
+  line-height: 1.4;
+}
+
+.footer-trans {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.footer-right {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.07em;
+  line-height: 1.8;
+  text-align: right;
+}
+
+.footer-right a {
+  color: var(--ink-faint);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-right a:hover {
+  color: var(--accent);
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────────── */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.project:nth-child(1) { animation: fade-up 0.7s 0.15s ease both; }
+.project:nth-child(2) { animation: fade-up 0.7s 0.22s ease both; }
+.project:nth-child(3) { animation: fade-up 0.7s 0.29s ease both; }
+.project:nth-child(4) { animation: fade-up 0.7s 0.36s ease both; }
+.project:nth-child(5) { animation: fade-up 0.7s 0.43s ease both; }
+
+.about  { animation: fade-up 0.7s 0.5s  ease both; }
+footer  { animation: fade-up 0.7s 0.55s ease both; }
+
+/* ─── RESPONSIVE ────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  header { padding: 4rem 0 3rem; }
+
+  .deva-bg {
+    font-size: 38vw;
+    opacity: 0.14;
+  }
+
+  .project,
+  .about {
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0 1rem;
+  }
+
+  .project-num { font-size: 0.62rem; }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-right { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<main class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="deva-bg" aria-hidden="true">वाक्</div>
+    <div class="brand">
+      <h1 class="brand-name">vak<em>lab</em></h1>
+      <p class="brand-tagline">Tools that give AI a voice in your development workflow.</p>
+      <p class="brand-etymology">vāk &nbsp;·&nbsp; Sanskrit &nbsp;·&nbsp; speech · word · language</p>
+    </div>
+  </header>
+
+  <hr>
+
+  <!-- PROJECTS -->
+  <section class="projects">
+    <p class="section-label">Projects</p>
+
+    <article class="project">
+      <span class="project-num">01</span>
+      <div class="project-body">
+        <h2 class="project-name"><a href="https://github.com/genomewalker/cc-soul" target="_blank" rel="noopener">cc-soul</a></h2>
+        <p class="project-desc">Persistent memory and code intelligence for Claude Code. The soul learns how you work — preferences, codebase structure, corrections — and carries that knowledge across every session. Dreams autonomously during idle time. Improves itself daily.</p>
+        <div class="project-tags">
+          <span class="tag">memory</span>
+          <span class="tag">mcp</span>
+          <span class="tag">claude code</span>
+          <span class="tag">c++</span>
+          <span class="tag">duckdb</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/genomewalker/cc-soul" class="project-link" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://cc-soul.vaklab.net" class="project-link docs">Docs</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <span class="project-num">02</span>
+      <div class="project-body">
+        <h2 class="project-name"><a href="https://github.com/genomewalker/prism.nvim" target="_blank" rel="noopener">prism.nvim</a></h2>
+        <p class="project-desc">Claude controls your Neovim directly. 65+ MCP tools for visible, live editing — every change appears in your editor as Claude makes it, integrated with the undo tree. 10–50× fewer tokens than standard file tools.</p>
+        <div class="project-tags">
+          <span class="tag">neovim</span>
+          <span class="tag">mcp</span>
+          <span class="tag">editor</span>
+          <span class="tag">lua</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/genomewalker/prism.nvim" class="project-link" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <span class="project-num">03</span>
+      <div class="project-body">
+        <h2 class="project-name"><a href="https://github.com/genomewalker/zellij-mcp" target="_blank" rel="noopener">zellij-mcp</a></h2>
+        <p class="project-desc">Control Zellij terminal multiplexer from Claude Code. Read pane output, run commands, manage sessions and tabs — without focus stealing or terminal interference. Works across all panes without switching context.</p>
+        <div class="project-tags">
+          <span class="tag">terminal</span>
+          <span class="tag">zellij</span>
+          <span class="tag">mcp</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/genomewalker/zellij-mcp" class="project-link" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <span class="project-num">04</span>
+      <div class="project-body">
+        <h2 class="project-name"><a href="https://github.com/genomewalker/opencode-bridge" target="_blank" rel="noopener">opencode-bridge</a></h2>
+        <p class="project-desc">MCP server for continuous OpenCode sessions from Claude Code. Spawn persistent agents, route tasks between models, maintain session state. Claude and OpenCode working in the same loop.</p>
+        <div class="project-tags">
+          <span class="tag">opencode</span>
+          <span class="tag">mcp</span>
+          <span class="tag">agents</span>
+          <span class="tag">python</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/genomewalker/opencode-bridge" class="project-link" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <span class="project-num">05</span>
+      <div class="project-body">
+        <h2 class="project-name"><a href="https://github.com/genomewalker/cc-status" target="_blank" rel="noopener">cc-status</a></h2>
+        <p class="project-desc">Custom statusline for Claude Code with soul integration. Surfaces memory state, daemon health, and session context directly in the Claude Code terminal status bar.</p>
+        <div class="project-tags">
+          <span class="tag">statusline</span>
+          <span class="tag">claude code</span>
+          <span class="tag">ui</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/genomewalker/cc-status" class="project-link" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ABOUT -->
+  <div class="about">
+    <span></span>
+    <div class="about-inner">
+      <p class="about-text">vaklab makes tools for developers who work with AI. The name comes from <em>vāk</em> — the Sanskrit principle of speech and articulate thought, the power of language to bring things into being.</p>
+      <p class="about-text">Each tool is an attempt to make the conversation between human and machine more precise, more continuous, more real. All projects are open source.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">
+      <span class="footer-deva">वदतु वाक्</span>
+      <span class="footer-trans">let speech speak</span>
+    </div>
+    <div class="footer-right">
+      <a href="https://github.com/genomewalker" target="_blank" rel="noopener">github.com/genomewalker</a><br>
+      open source &nbsp;·&nbsp; MIT
+    </div>
+  </footer>
+
+</main>
+
+</body>
+</html>
